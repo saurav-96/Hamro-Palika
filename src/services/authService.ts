@@ -77,28 +77,45 @@ export async function signUp(payload: SignUpPayload): Promise<AuthResult> {
     return { user: demo.user, session: demo.session };
   }
   assertSupabaseConfigured();
-  const { data, error } = await supabase.auth.signUp({
-    email: payload.email.trim().toLowerCase(),
+
+  const normalizedEmail = payload.email.trim().toLowerCase();
+  const body = {
+    email: normalizedEmail,
     password: payload.password,
-    options: {
-      data: {
-        full_name: payload.full_name.trim(),
-        ward_number: payload.ward_number ?? null,
-        address: payload.address?.trim() || null,
-        phone: payload.phone?.trim() || null,
-        gender: payload.gender || null,
-      },
+    full_name: payload.full_name.trim(),
+    ward_number: payload.ward_number ?? null,
+    address: payload.address?.trim() || null,
+    phone: payload.phone?.trim() || null,
+    gender: payload.gender || null,
+  };
+
+  const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string).replace(/\/+$/, '');
+  const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+
+  // Register via register-citizen Edge Function so citizens are immediately confirmed (no OTP / no email rate limits)
+  const res = await fetch(`${supabaseUrl}/functions/v1/register-citizen`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: supabaseKey,
     },
+    body: JSON.stringify(body),
   });
 
-  if (error) {
-    throw new Error(error.message);
+  if (!res.ok) {
+    let errMessage = 'Unable to create account. Please try again.';
+    try {
+      const errJson = (await res.json()) as { error?: string; message?: string };
+      if (errJson.error) errMessage = errJson.error;
+      else if (errJson.message) errMessage = errJson.message;
+    } catch {
+      // Keep fallback message
+    }
+    throw new Error(errMessage);
   }
 
-  return {
-    user: data.user,
-    session: data.session,
-  };
+  // Immediately sign in with the newly created email & password
+  return signInWithPassword(normalizedEmail, payload.password);
 }
 
 export async function signOut(): Promise<void> {
