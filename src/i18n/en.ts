@@ -236,6 +236,10 @@ export const en: TranslationSchema = {
   settings: {
     title: 'Settings & About',
     languageSection: 'Language Selection',
+    themeSection: 'Appearance & Theme',
+    themeDesc: 'Switch between clean light mode and deep midnight dark mode',
+    lightMode: 'Light',
+    darkMode: 'Dark',
     notificationPrefs: 'Notification Preferences',
     prefStatusUpdates: 'Complaint Status Updates',
     prefAdminResponses: 'Admin Responses',

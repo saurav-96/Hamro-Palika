@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { LanguageToggle } from '../../components/shared/LanguageToggle';
+import { ThemeToggle } from '../../components/shared/ThemeToggle';
 import { useToast } from '../../components/shared/Toast';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -169,7 +170,10 @@ export function AdminLoginPage(): React.ReactElement {
             {language === 'ne' ? 'नागरिक लगइन' : 'Citizen Login'}
           </span>
         </Link>
-        <LanguageToggle />
+        <div className="flex items-center gap-1.5 shrink-0">
+          <ThemeToggle className="w-9 h-9" />
+          <LanguageToggle compact />
+        </div>
       </div>
 
       {/* Main Admin Login Container */}

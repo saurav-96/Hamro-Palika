@@ -2,6 +2,130 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+html.light {
+  color-scheme: light;
+
+  /* Primary */
+  --md-primary: 0 80 135;                  /* #005087 */
+  --md-primary-container: 23 105 170;      /* #1769aa */
+  --md-on-primary: 255 255 255;            /* #ffffff */
+  --md-on-primary-container: 212 230 255;  /* #d4e6ff */
+  --md-primary-fixed: 209 228 255;         /* #d1e4ff */
+  --md-primary-fixed-dim: 157 202 255;     /* #9dcaff */
+  --md-on-primary-fixed: 0 29 54;          /* #001d36 */
+  --md-on-primary-fixed-variant: 0 73 124; /* #00497c */
+  --md-surface-tint: 2 97 162;             /* #0261a2 */
+  --md-inverse-primary: 157 202 255;       /* #9dcaff */
+
+  /* Secondary */
+  --md-secondary: 0 109 62;                /* #006d3e */
+  --md-secondary-container: 145 248 182;   /* #91f8b6 */
+  --md-on-secondary: 255 255 255;          /* #ffffff */
+  --md-on-secondary-container: 0 116 66;   /* #007442 */
+  --md-secondary-fixed: 145 248 182;       /* #91f8b6 */
+  --md-secondary-fixed-dim: 117 219 155;   /* #75db9b */
+  --md-on-secondary-fixed: 0 33 15;        /* #00210f */
+  --md-on-secondary-fixed-variant: 0 82 45;/* #00522d */
+
+  /* Tertiary */
+  --md-tertiary: 115 66 0;                 /* #734200 */
+  --md-tertiary-container: 149 87 0;       /* #955700 */
+  --md-on-tertiary: 255 255 255;           /* #ffffff */
+  --md-on-tertiary-container: 255 223 194; /* #ffdfc2 */
+  --md-tertiary-fixed: 255 220 189;        /* #ffdcbd */
+  --md-tertiary-fixed-dim: 255 184 110;    /* #ffb86e */
+  --md-on-tertiary-fixed: 44 22 0;         /* #2c1600 */
+  --md-on-tertiary-fixed-variant: 105 60 0;/* #693c00 */
+
+  /* Error */
+  --md-error: 186 26 26;                   /* #ba1a1a */
+  --md-on-error: 255 255 255;              /* #ffffff */
+  --md-error-container: 255 218 214;       /* #ffdad6 */
+  --md-on-error-container: 147 0 10;       /* #93000a */
+
+  /* Surfaces & Neutrals */
+  --md-surface: 248 249 255;               /* #f8f9ff */
+  --md-background: 248 249 255;            /* #f8f9ff */
+  --md-surface-bright: 248 249 255;        /* #f8f9ff */
+  --md-surface-container-lowest: 255 255 255;  /* #ffffff */
+  --md-surface-container-low: 239 244 255;     /* #eff4ff */
+  --md-surface-container: 230 238 255;         /* #e6eeff */
+  --md-surface-container-high: 220 233 255;    /* #dce9ff */
+  --md-surface-container-highest: 211 228 255; /* #d3e4ff */
+  --md-surface-variant: 211 228 255;           /* #d3e4ff */
+  --md-surface-dim: 199 219 251;               /* #c7dbfb */
+  --md-on-surface: 6 28 52;                    /* #061c34 */
+  --md-on-background: 6 28 52;                 /* #061c34 */
+  --md-on-surface-variant: 65 71 80;           /* #414750 */
+  --md-outline: 113 119 129;                   /* #717781 */
+  --md-outline-variant: 193 199 210;           /* #c1c7d2 */
+  --md-inverse-surface: 30 49 74;              /* #1e314a */
+  --md-inverse-on-surface: 234 241 255;        /* #eaf1ff */
+}
+
+/* Deep Civic Midnight — Material Design 3 Dark Theme */
+html.dark {
+  color-scheme: dark;
+
+  /* Luminous Alpine-Sky Primary */
+  --md-primary: 102 186 255;               /* #66baff */
+  --md-primary-container: 26 117 194;      /* #1a75c2 */
+  --md-on-primary: 4 27 51;                /* #041b33 */
+  --md-on-primary-container: 238 247 255;  /* #eef7ff */
+  --md-primary-fixed: 20 53 89;            /* #143559 */
+  --md-primary-fixed-dim: 35 83 135;       /* #235387 */
+  --md-on-primary-fixed: 217 236 255;      /* #d9ecff */
+  --md-on-primary-fixed-variant: 158 210 255; /* #9ed2ff */
+  --md-surface-tint: 102 186 255;          /* #66baff */
+  --md-inverse-primary: 0 80 135;          /* #005087 */
+
+  /* Vibrant Mint-Emerald Secondary */
+  --md-secondary: 75 227 154;              /* #4be39a */
+  --md-secondary-container: 15 68 44;      /* #0f442c */
+  --md-on-secondary: 0 41 20;              /* #002914 */
+  --md-on-secondary-container: 152 250 198;/* #98fac6 */
+  --md-secondary-fixed: 18 82 53;          /* #125235 */
+  --md-secondary-fixed-dim: 27 109 71;     /* #1b6d47 */
+  --md-on-secondary-fixed: 194 255 222;    /* #c2ffde */
+  --md-on-secondary-fixed-variant: 132 245 186; /* #84f5ba */
+
+  /* Warm Golden-Amber Tertiary */
+  --md-tertiary: 255 190 118;              /* #ffbe76 */
+  --md-tertiary-container: 105 60 8;       /* #693c08 */
+  --md-on-tertiary: 54 27 0;               /* #361b00 */
+  --md-on-tertiary-container: 255 227 196; /* #ffe3c4 */
+  --md-tertiary-fixed: 54 34 11;           /* #36220b */
+  --md-tertiary-fixed-dim: 97 58 15;       /* #613a0f */
+  --md-on-tertiary-fixed: 255 230 202;     /* #ffe6ca */
+  --md-on-tertiary-fixed-variant: 255 198 135; /* #ffc687 */
+
+  /* Soft Coral-Crimson Error */
+  --md-error: 255 137 125;                 /* #ff897d */
+  --md-on-error: 86 0 7;                   /* #560007 */
+  --md-error-container: 92 20 24;          /* #5c1418 */
+  --md-on-error-container: 255 218 214;    /* #ffdad6 */
+
+  /* Velvety Deep Midnight Navy Surfaces */
+  --md-surface: 7 17 31;                   /* #07111f */
+  --md-background: 7 17 31;                /* #07111f */
+  --md-surface-bright: 24 41 66;           /* #182942 */
+  --md-surface-container-lowest: 13 26 45; /* #0d1a2d */
+  --md-surface-container-low: 18 35 59;    /* #12233b */
+  --md-surface-container: 23 44 74;        /* #172c4a */
+  --md-surface-container-high: 30 56 91;   /* #1e385b */
+  --md-surface-container-highest: 39 68 107;/* #27446b */
+  --md-surface-variant: 39 68 107;         /* #27446b */
+  --md-surface-dim: 5 12 22;               /* #050c16 */
+  --md-on-surface: 235 243 255;            /* #ebf3ff */
+  --md-on-background: 235 243 255;         /* #ebf3ff */
+  --md-on-surface-variant: 168 190 218;    /* #a8beda */
+  --md-outline: 84 112 146;                /* #547092 */
+  --md-outline-variant: 39 62 92;          /* #273e5c */
+  --md-inverse-surface: 224 236 252;       /* #e0ecfc */
+  --md-inverse-on-surface: 13 26 45;       /* #0d1a2d */
+}
+
 @layer base {
   html {
     font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -9,9 +133,39 @@
   }
 
   body {
-    @apply bg-surface text-on-surface;
+    @apply bg-surface text-on-surface transition-colors duration-300;
     min-height: 100dvh;
   }
+
+  /* Atmospheric subtle civic aurora in dark mode */
+  html.dark body {
+    background-image:
+      radial-gradient(60rem 40rem at 8% -8%, rgba(35, 134, 224, 0.14), transparent 60%),
+      radial-gradient(50rem 36rem at 92% 4%, rgba(75, 227, 154, 0.08), transparent 55%),
+      radial-gradient(45rem 30rem at 50% 105%, rgba(26, 117, 194, 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+/* Keep primary-container CTA buttons crisp white in dark mode */
+html.dark .bg-primary-container.text-on-primary {
+  color: rgb(var(--md-on-primary-container));
+}
+
+/* Keep sticky headers glassmorphic and crisp in dark mode */
+html.dark header.bg-surface {
+  background-color: rgba(10, 21, 38, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(102, 186, 255, 0.12);
+}
+
+/* Dark-mode map tiles (OpenStreetMap) */
+html.dark .leaflet-tile-pane {
+  filter: brightness(0.84) invert(1) contrast(0.94) hue-rotate(200deg) saturate(0.72);
+}
+
+html.dark .leaflet-container {
+  background: #0b1728;
 }
 
 .material-symbols-outlined {
@@ -28,13 +182,33 @@
   box-shadow: 0px 2px 8px rgba(23, 43, 67, 0.06);
 }
 
+html.dark .ambient-card,
+html.dark .ambient-card-shadow {
+  box-shadow:
+    0px 8px 24px rgba(0, 6, 16, 0.42),
+    inset 0 1px 0 rgba(168, 208, 255, 0.07);
+}
+
 .ambient-button-shadow {
   box-shadow: 0px 6px 16px rgba(23, 105, 170, 0.22);
+}
+
+html.dark .ambient-button-shadow {
+  box-shadow:
+    0px 8px 22px rgba(26, 117, 194, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .ambient-float,
 .nav-shadow {
   box-shadow: 0px 6px 16px rgba(23, 43, 67, 0.10);
+}
+
+html.dark .ambient-float,
+html.dark .nav-shadow {
+  box-shadow:
+    0px 14px 36px rgba(0, 5, 14, 0.62),
+    inset 0 1px 0 rgba(168, 208, 255, 0.10);
 }
 
 .no-scrollbar::-webkit-scrollbar {

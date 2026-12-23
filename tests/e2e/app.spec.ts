@@ -128,8 +128,18 @@ test.describe('Hamro Palika E2E Flow', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByText('Hamro Palika').first()).toBeVisible();
 
-    // Register page in EN -> numbered-only wards
+    // Toggle Dark <-> Light theme and confirm persistence across navigation
+    const themeBtn = page.locator('button[data-theme-state]').first();
+    await expect(page.locator('html')).toHaveClass(/light/);
+    await themeBtn.click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await assertNoHorizontalOverflow(page);
+
+    // Register page in EN & Dark mode -> numbered-only wards
     await page.goto('/register');
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.locator('button[data-theme-state]').first().click();
+    await expect(page.locator('html')).toHaveClass(/light/);
     await expect(page.locator('form')).toBeVisible();
     const enWardOptions = await page.locator('#ward option').allTextContents();
     expect(enWardOptions).toContain('Ward No. 1');

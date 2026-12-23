@@ -4,6 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useToast } from '../../components/shared/Toast';
 import { NetworkBanner } from '../../components/shared/NetworkBanner';
+import { ThemeToggle } from '../../components/shared/ThemeToggle';
 
 const REMEMBER_EMAIL_KEY = 'hamro_palika_remember_email';
 
@@ -173,33 +174,36 @@ export function LoginPage(): React.ReactElement {
             {t.common.language}
           </span>
         </div>
-        <div
-          aria-label="Language switcher"
-          className="inline-flex items-center bg-surface-container-low p-1 rounded-full border border-outline-variant/40"
-          role="group"
-        >
-          <button
-            type="button"
-            onClick={() => setLanguage('ne')}
-            className={`px-3 py-1 rounded-full font-label-md text-label-md transition-all duration-200 ${
-              language === 'ne'
-                ? 'bg-primary-container text-on-primary shadow-sm'
-                : 'text-on-surface-variant hover:text-on-surface'
-            }`}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <ThemeToggle className="w-9 h-9" />
+          <div
+            aria-label="Language switcher"
+            className="inline-flex items-center bg-surface-container-low p-1 rounded-full border border-outline-variant/40"
+            role="group"
           >
-            नेपाली
-          </button>
-          <button
-            type="button"
-            onClick={() => setLanguage('en')}
-            className={`px-3 py-1 rounded-full font-label-md text-label-md transition-all duration-200 ${
-              language === 'en'
-                ? 'bg-primary-container text-on-primary shadow-sm'
-                : 'text-on-surface-variant hover:text-on-surface'
-            }`}
-          >
-            English
-          </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('ne')}
+              className={`px-3 py-1 rounded-full font-label-md text-label-md transition-all duration-200 ${
+                language === 'ne'
+                  ? 'bg-primary-container text-on-primary shadow-sm'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              नेपाली
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('en')}
+              className={`px-3 py-1 rounded-full font-label-md text-label-md transition-all duration-200 ${
+                language === 'en'
+                  ? 'bg-primary-container text-on-primary shadow-sm'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              English
+            </button>
+          </div>
         </div>
       </header>
 

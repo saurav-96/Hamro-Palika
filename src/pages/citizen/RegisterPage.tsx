@@ -5,6 +5,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { useToast } from '../../components/shared/Toast';
 import { LanguageToggle } from '../../components/shared/LanguageToggle';
 import { NetworkBanner } from '../../components/shared/NetworkBanner';
+import { ThemeToggle } from '../../components/shared/ThemeToggle';
 import { updateProfile } from '../../services/authService';
 import {
   MAX_AVATAR_IMAGE_BYTES,
@@ -170,27 +171,30 @@ export function RegisterPage(): React.ReactElement {
 
       {/* Minimal Transactional TopAppBar */}
       <header className="sticky top-0 z-40 bg-surface shadow-sm">
-        <div className="max-w-xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="max-w-xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => navigate('/login')}
               aria-label={t.common.back}
-              className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200 shrink-0"
             >
               <span className="material-symbols-outlined">arrow_back</span>
             </button>
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined icon-filled text-primary">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="material-symbols-outlined icon-filled text-primary shrink-0">
                 location_city
               </span>
-              <span className="font-headline-md text-headline-md text-primary font-bold tracking-tight">
+              <span className="font-headline-sm text-base sm:text-headline-md text-primary font-bold tracking-tight truncate">
                 {t.app.name}
               </span>
             </div>
           </div>
 
-          <LanguageToggle compact />
+          <div className="flex items-center gap-1.5 shrink-0">
+            <ThemeToggle className="w-9 h-9" />
+            <LanguageToggle compact />
+          </div>
         </div>
       </header>
 

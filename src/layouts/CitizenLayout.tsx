@@ -6,6 +6,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useNotifications } from '../contexts/NotificationContext';
 import { LanguageToggle } from '../components/shared/LanguageToggle';
 import { NetworkBanner } from '../components/shared/NetworkBanner';
+import { ThemeToggle } from '../components/shared/ThemeToggle';
 
 export interface CitizenLayoutProps {
   children?: React.ReactNode;
@@ -110,8 +111,9 @@ export function CitizenLayout({
             ))}
           </nav>
 
-          {/* Trailing Actions: Language Toggle, Notification Bell, User Avatar */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* Trailing Actions: Theme Toggle, Language Toggle, Notification Bell, User Avatar */}
+          <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle />
             <LanguageToggle compact className="hidden sm:inline-flex" />
 
             <button

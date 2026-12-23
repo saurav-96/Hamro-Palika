@@ -4,6 +4,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import { AppSettingsProvider } from './contexts/AppSettingsContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { NotificationProvider } from './contexts/NotificationContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 import { ToastProvider } from './components/shared/Toast';
 import { ProtectedRoute } from './components/shared/ProtectedRoute';
 import { CitizenLayout } from './layouts/CitizenLayout';
@@ -41,6 +42,7 @@ import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 export function App(): React.ReactElement {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ThemeProvider>
       <AuthProvider>
         <AppSettingsProvider>
           <LanguageProvider>
@@ -220,6 +222,7 @@ export function App(): React.ReactElement {
           </LanguageProvider>
         </AppSettingsProvider>
       </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

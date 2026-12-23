@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { toNepaliDigits } from '../types/database';
 import { LanguageToggle } from '../components/shared/LanguageToggle';
+import { ThemeToggle } from '../components/shared/ThemeToggle';
 import { useToast } from '../components/shared/Toast';
 import { useAuth } from '../contexts/AuthContext';
 import { useAppSettings } from '../contexts/AppSettingsContext';
@@ -260,6 +261,7 @@ export function AdminLayout({ children }: AdminLayoutProps): React.ReactElement 
 
           {/* Trailing Actions */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <ThemeToggle className="w-9 h-9" />
             <LanguageToggle compact />
 
             <div className="hidden sm:flex items-center gap-2 pl-1">
@@ -485,8 +487,11 @@ export function AdminLayout({ children }: AdminLayoutProps): React.ReactElement 
               ))}
             </div>
 
-            <div className="mt-5 pt-4 border-t border-outline-variant/40 flex items-center justify-between gap-3">
-              <LanguageToggle />
+            <div className="mt-5 pt-4 border-t border-outline-variant/40 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <ThemeToggle variant="pill" />
+                <LanguageToggle />
+              </div>
               <button
                 type="button"
                 onClick={() => {

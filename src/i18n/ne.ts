@@ -234,6 +234,10 @@ export const ne = {
   settings: {
     title: 'सेटिङ्स र जानकारी',
     languageSection: 'भाषा छनोट',
+    themeSection: 'थिम र दृश्य रूप',
+    themeDesc: 'आँखाको सहजताका लागि लाइट वा डार्क थिम छान्नुहोस्',
+    lightMode: 'लाइट',
+    darkMode: 'डार्क',
     notificationPrefs: 'सूचना प्राथमिकताहरू',
     prefStatusUpdates: 'गुनासोको अवस्था अद्यावधिक',
     prefAdminResponses: 'प्रशासनिक प्रतिक्रियाहरू',

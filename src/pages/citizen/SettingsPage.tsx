@@ -4,6 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useToast } from '../../components/shared/Toast';
 import { NetworkBanner } from '../../components/shared/NetworkBanner';
+import { ThemeToggle } from '../../components/shared/ThemeToggle';
 import { updateNotificationPreferences } from '../../services/authService';
 
 type LegalModalType = 'privacy' | 'terms' | null;
@@ -83,6 +84,7 @@ export function SettingsPage(): React.ReactElement {
               {t.settings.title}
             </h1>
           </div>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -133,6 +135,29 @@ export function SettingsPage(): React.ReactElement {
                 {t.common.english}
               </button>
             </div>
+          </div>
+        </section>
+
+        {/* 1.5) Appearance & Theme Toggle */}
+        <section className="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/25">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0">
+                <span className="material-symbols-outlined icon-filled">
+                  contrast
+                </span>
+              </div>
+              <div>
+                <h2 className="font-title-lg text-title-lg text-on-surface">
+                  {t.settings.themeSection}
+                </h2>
+                <p className="font-body-sm text-body-sm text-on-surface-variant">
+                  {t.settings.themeDesc}
+                </p>
+              </div>
+            </div>
+
+            <ThemeToggle variant="segmented" className="self-start sm:self-auto" />
           </div>
         </section>
 

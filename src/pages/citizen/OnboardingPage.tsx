@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { ThemeToggle } from '../../components/shared/ThemeToggle';
 import { toNepaliDigits } from '../../types/database';
 
 const ONBOARDING_SEEN_KEY = 'hamro_palika_onboarding_seen';
@@ -99,13 +100,16 @@ export function OnboardingPage(): React.ReactElement {
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={finishOnboarding}
-          className="px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-200"
-        >
-          {t.common.skip}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={finishOnboarding}
+            className="px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-200"
+          >
+            {t.common.skip}
+          </button>
+        </div>
       </header>
 
       {/* Main Onboarding Content */}
