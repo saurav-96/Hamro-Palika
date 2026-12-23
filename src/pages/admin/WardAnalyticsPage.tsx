@@ -369,7 +369,7 @@ export function WardAnalyticsPage(): React.ReactElement {
                     {fmtNum(row.total)}
                   </span>
                   <div
-                    className={`w-full max-w-[22px] rounded-t-lg overflow-hidden flex flex-col justify-end transition-all duration-300 ${
+                    className={`w-2.5 sm:w-3 rounded-full overflow-hidden flex flex-col justify-end transition-all duration-300 ${
                       isSelected ? 'ring-2 ring-primary' : ''
                     }`}
                     style={{ height: `${totalHeight}%` }}
@@ -377,16 +377,16 @@ export function WardAnalyticsPage(): React.ReactElement {
                     {row.total > 0 ? (
                       <>
                         <div
-                          className="w-full bg-tertiary-fixed-dim"
+                          className="w-full bg-tertiary-fixed-dim dark:bg-tertiary"
                           style={{ height: `${pendingPct}%` }}
                         />
                         <div
-                          className="w-full bg-primary"
+                          className="w-full bg-primary dark-glow-bar-v"
                           style={{ height: `${resolvedPct}%` }}
                         />
                       </>
                     ) : (
-                      <div className="w-full h-full bg-surface-container" />
+                      <div className="w-full h-full bg-surface-container dark:bg-white/[0.07]" />
                     )}
                   </div>
                   <span

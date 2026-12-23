@@ -196,17 +196,49 @@ html.dark select.bg-surface-container-lowest:focus {
   box-shadow: 0 0 0 3px rgba(45, 118, 246, 0.24);
 }
 
-/* Glowing electric sapphire primary buttons & active nav pills in dark mode */
+/* Fix modal, drawer & lightbox backdrops in dark mode (on-surface is white in dark mode!) */
+html.dark [class*='bg-on-surface/40'],
+html.dark [class*='bg-on-surface/50'],
+html.dark [class*='bg-on-surface/60'],
+html.dark [class*='bg-on-surface/70'] {
+  background-color: rgba(2, 5, 14, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html.dark [class*='bg-on-surface/80'] {
+  background-color: rgba(2, 5, 14, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Refined glowing electric sapphire primary buttons & active nav pills in dark mode */
 html.dark .bg-primary-container {
-  background-image: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background-image: linear-gradient(135deg, rgba(59, 130, 246, 0.94) 0%, rgba(37, 99, 235, 0.96) 100%);
+  border: 1px solid rgba(147, 197, 253, 0.22);
   box-shadow:
-    0 6px 22px rgba(45, 118, 246, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    0 4px 18px rgba(37, 99, 235, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 html.dark .bg-primary-container.text-on-primary,
 html.dark .bg-primary-container .text-on-primary {
   color: #ffffff;
+}
+
+/* Harmonious sapphire-tinted obsidian glass for Featured Admin KPI card in dark mode */
+html.dark .admin-kpi-featured {
+  background-color: rgba(14, 28, 56, 0.78);
+  background-image:
+    radial-gradient(16rem 10rem at 92% 8%, rgba(59, 130, 246, 0.30), transparent 70%),
+    linear-gradient(180deg, rgba(37, 99, 235, 0.14) 0%, rgba(10, 15, 29, 0.72) 100%);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(96, 165, 255, 0.30);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.52),
+    0 0 22px rgba(45, 118, 246, 0.14),
+    inset 0 1px 0 rgba(147, 197, 253, 0.16);
 }
 
 /* Frosted obsidian sticky header & mobile bottom navigation */
@@ -256,16 +288,16 @@ html.dark .citizen-hero-cta {
 
 /* Neon-luminous vertical & horizontal chart bars in dark mode */
 html.dark .dark-glow-bar-v {
-  background-image: linear-gradient(180deg, #60a5ff 0%, #2563eb 78%, rgba(37, 99, 235, 0.35) 100%);
-  box-shadow: 0 0 16px rgba(59, 130, 246, 0.48);
+  background-image: linear-gradient(180deg, #60a5ff 0%, #2563eb 78%, rgba(37, 99, 235, 0.42) 100%);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.42);
 }
 
 html.dark .dark-glow-bar-h {
-  box-shadow: 0 0 14px rgba(59, 130, 246, 0.36);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.32);
 }
 
 html.dark .dark-glow-ring {
-  filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.38));
+  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.24));
 }
 
 /* Dark-mode map tiles (OpenStreetMap) */

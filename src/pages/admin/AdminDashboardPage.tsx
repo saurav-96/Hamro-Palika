@@ -294,22 +294,22 @@ export function AdminDashboardPage(): React.ReactElement {
         </div>
 
         {/* Total Complaints */}
-        <div className="col-span-2 sm:col-span-2 lg:col-span-1 bg-primary-container text-on-primary rounded-xl p-4 ambient-card flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="w-9 h-9 rounded-lg bg-surface-container-lowest/20 text-on-primary flex items-center justify-center">
+        <div className="admin-kpi-featured col-span-2 sm:col-span-2 lg:col-span-1 bg-primary-container text-on-primary rounded-xl p-4 ambient-card flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <span className="w-9 h-9 rounded-lg bg-surface-container-lowest/20 dark:bg-primary/20 text-on-primary dark:text-primary flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-[20px]">
                 assignment
               </span>
             </span>
-            <span className="text-[11px] font-medium bg-surface-container-lowest/20 px-2 py-0.5 rounded-full truncate max-w-[90px]">
+            <span className="text-[11px] font-medium bg-surface-container-lowest/20 dark:bg-primary/15 dark:text-primary dark:border dark:border-primary/25 px-2 py-0.5 rounded-full truncate max-w-[92px]">
               {currentPeriodLabel}
             </span>
           </div>
           <div className="mt-3">
-            <p className="text-2xl font-bold">
+            <p className="text-2xl font-bold text-on-primary dark:text-on-surface">
               {loading ? '—' : fmtNum(stats.total)}
             </p>
-            <p className="text-xs font-semibold text-on-primary-container">
+            <p className="text-xs font-semibold text-on-primary-container dark:text-on-surface-variant">
               {t.adminDashboard.totalComplaints}
             </p>
           </div>
@@ -417,7 +417,7 @@ export function AdminDashboardPage(): React.ReactElement {
         className="grid grid-cols-1 lg:grid-cols-12 gap-4"
       >
         {/* Complaints by Category (Bar Chart) */}
-        <div className="lg:col-span-6 bg-surface-container-lowest rounded-xl p-5 ambient-card flex flex-col justify-between">
+        <div className="lg:col-span-6 bg-surface-container-lowest rounded-xl p-5 ambient-card flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-base font-semibold text-on-surface">
@@ -494,10 +494,10 @@ export function AdminDashboardPage(): React.ReactElement {
 
           <div className="flex flex-col sm:flex-row items-center gap-6">
             <div
-              className="dark-glow-ring relative w-40 h-40 rounded-full shrink-0 flex items-center justify-center transition-all duration-500"
+              className="dark-glow-ring relative w-36 h-36 rounded-full shrink-0 flex items-center justify-center transition-all duration-500"
               style={{ background: donutBackground }}
             >
-              <div className="w-24 h-24 rounded-full bg-surface-container-lowest dark:bg-[#080d1b] flex flex-col items-center justify-center shadow-sm">
+              <div className="w-[112px] h-[112px] rounded-full bg-surface-container-lowest dark:bg-[#080d1b] flex flex-col items-center justify-center shadow-sm">
                 <span className="text-xl font-bold text-on-surface">
                   {Math.round(stats.resolutionRate)}%
                 </span>
@@ -628,32 +628,36 @@ export function AdminDashboardPage(): React.ReactElement {
             </span>
           </div>
 
-          <div className="flex items-end justify-between gap-3 h-36 pt-4 px-2">
+          <div className="flex items-end justify-around gap-3 h-40 pt-3 px-2">
             {weeklyBuckets.map((val, idx) => {
-              const heightPct = Math.max(8, Math.round((val / maxBucket) * 100));
+              const heightPct = val > 0 ? Math.max(16, Math.round((val / maxBucket) * 100)) : 8;
               const isPeak = val > 0 && val === maxBucket;
               return (
                 <div
                   key={idx}
-                  className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"
+                  className="flex-1 flex flex-col items-center gap-2 h-full justify-end"
                 >
                   <span
-                    className={`text-[11px] font-semibold ${
-                      isPeak ? 'text-primary' : 'text-on-surface-variant'
+                    className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                      isPeak
+                        ? 'text-primary bg-primary-fixed/80'
+                        : 'text-on-surface-variant'
                     }`}
                   >
                     {fmtNum(val)}
                   </span>
-                  <div
-                    className={`w-full rounded-t-lg transition-all duration-500 ${
-                      isPeak
-                        ? 'bg-primary-container dark-glow-bar-v'
-                        : idx === 2
-                          ? 'bg-primary-fixed-dim dark-glow-bar-v'
-                          : 'bg-surface-container-high dark-glow-bar-v opacity-85'
-                    }`}
-                    style={{ height: `${heightPct}%` }}
-                  />
+                  <div className="w-3.5 sm:w-4 h-24 rounded-full bg-surface-container/60 dark:bg-white/[0.05] flex items-end overflow-hidden">
+                    <div
+                      className={`w-full rounded-full transition-all duration-500 ${
+                        val > 0
+                          ? isPeak
+                            ? 'bg-primary-container dark-glow-bar-v'
+                            : 'bg-primary-fixed-dim dark-glow-bar-v opacity-80'
+                          : 'bg-surface-container-high dark:bg-white/[0.08]'
+                      }`}
+                      style={{ height: `${heightPct}%` }}
+                    />
+                  </div>
                   <span
                     className={`text-[11px] font-medium ${
                       isPeak ? 'text-primary font-bold' : 'text-on-surface-variant'

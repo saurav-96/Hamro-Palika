@@ -178,7 +178,7 @@ export function AdminLayout({ children }: AdminLayoutProps): React.ReactElement 
                 {t.app.name}
               </h1>
               <p className="text-[11px] sm:text-xs text-on-surface-variant mt-0.5">
-                {t.app.name} • {t.app.adminPortal}
+                {t.app.adminPortal}
               </p>
             </div>
           </Link>
@@ -266,7 +266,7 @@ export function AdminLayout({ children }: AdminLayoutProps): React.ReactElement 
 
             <div className="hidden sm:flex items-center gap-2 pl-1">
               <div className="text-right leading-tight">
-                <p className="text-xs font-semibold text-on-surface max-w-[120px] truncate">
+                <p className="text-xs font-semibold text-on-surface max-w-[140px] truncate">
                   {profile?.full_name ?? 'Administrator'}
                 </p>
                 <p className="text-[10px] font-semibold text-primary">
