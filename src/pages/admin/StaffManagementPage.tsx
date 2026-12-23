@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useToast } from '../../components/shared/Toast';
 import { useAuth } from '../../contexts/AuthContext';
 import { useAppSettings } from '../../contexts/AppSettingsContext';
@@ -6,9 +7,11 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import {
   createStaffUser,
   getAuditLogs,
+  getCitizens,
   getStaffList,
   toggleCitizenActive,
   updateStaffPermissions,
+  updateUserRole,
   type StaffMemberWithPermissions,
   type StaffPermissionInput,
 } from '../../services/adminService';
@@ -17,7 +20,9 @@ import {
   toNepaliDigits,
   type AuditLog,
   type ComplaintCategory,
+  type Profile,
   type StaffPermissionType,
+  type UserRole,
 } from '../../types/database';
 
 type RoleFilter = 'all' | 'super_admin' | 'staff' | 'active';
@@ -74,11 +79,36 @@ export function StaffManagementPage(): React.ReactElement {
   const { language, t } = useLanguage();
   const { wardOptions } = useAppSettings();
   const { showToast } = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [staffList, setStaffList] = useState<StaffMemberWithPermissions[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
+
+  // Promote Existing User Modal
+  const [promoteOpen, setPromoteOpen] = useState(false);
+  const [citizensList, setCitizensList] = useState<Profile[]>([]);
+  const [citizensLoading, setCitizensLoading] = useState(false);
+  const [citizenSearch, setCitizenSearch] = useState('');
+  const [selectedCitizen, setSelectedCitizen] = useState<Profile | null>(null);
+  const [promoteRole, setPromoteRole] = useState<'staff' | 'super_admin'>('staff');
+  const [promoteWard, setPromoteWard] = useState<string>('');
+  const [promotePerms, setPromotePerms] = useState<StaffPermissionType[]>([
+    'view_complaints',
+    'manage_complaints',
+    'update_status',
+    'respond_citizens',
+    'view_citizens',
+    'access_analytics',
+  ]);
+  const [promoting, setPromoting] = useState(false);
+
+  // Change Existing Staff/Admin Role Modal
+  const [roleModalTarget, setRoleModalTarget] =
+    useState<StaffMemberWithPermissions | null>(null);
+  const [targetNewRole, setTargetNewRole] = useState<UserRole>('staff');
+  const [savingRole, setSavingRole] = useState(false);
 
   // Add Staff Modal
   const [addOpen, setAddOpen] = useState(false);
@@ -133,6 +163,120 @@ export function StaffManagementPage(): React.ReactElement {
   useEffect(() => {
     void loadStaff();
   }, [loadStaff]);
+
+  const openPromoteModal = useCallback(async () => {
+    setPromoteOpen(true);
+    setSelectedCitizen(null);
+    setCitizenSearch('');
+    setPromoteRole('staff');
+    setPromoteWard('');
+    setCitizensLoading(true);
+    try {
+      const { citizens } = await getCitizens({ limit: 500 });
+      setCitizensList(citizens);
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : t.validation.networkError,
+        'error'
+      );
+      setCitizensList([]);
+    } finally {
+      setCitizensLoading(false);
+    }
+  }, [showToast, t.validation.networkError]);
+
+  useEffect(() => {
+    if (searchParams.get('action') === 'promote') {
+      void openPromoteModal();
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams, openPromoteModal]);
+
+  const filteredPromoteCitizens = useMemo(() => {
+    const q = citizenSearch.trim().toLowerCase();
+    if (!q) return citizensList;
+    return citizensList.filter(
+      (c) =>
+        c.full_name.toLowerCase().includes(q) ||
+        c.email.toLowerCase().includes(q) ||
+        (c.ward_number !== null && String(c.ward_number).includes(q))
+    );
+  }, [citizensList, citizenSearch]);
+
+  const handlePromoteUser = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedCitizen) {
+      showToast(
+        language === 'ne'
+          ? 'कृपया पहिले एक प्रयोगकर्ता छान्नुहोस्।'
+          : 'Please select a user account first.',
+        'warning'
+      );
+      return;
+    }
+
+    setPromoting(true);
+    try {
+      const wardNum = promoteWard
+        ? Number(promoteWard)
+        : selectedCitizen.ward_number;
+      await updateUserRole(selectedCitizen.id, promoteRole, {
+        permissions: promoteRole === 'staff' ? promotePerms : undefined,
+        wardNumber: wardNum,
+      });
+      showToast(
+        promoteRole === 'super_admin'
+          ? language === 'ne'
+            ? `${selectedCitizen.full_name} लाई सुपर एडमिन बनाइयो। अब उहाँले /admin/login बाट लगइन गर्न सक्नुहुन्छ।`
+            : `${selectedCitizen.full_name} is now a Super Admin and can sign in at /admin/login.`
+          : language === 'ne'
+            ? `${selectedCitizen.full_name} लाई अधिकृत/कर्मचारी बनाइयो। अब उहाँले /admin/login बाट लगइन गर्न सक्नुहुन्छ।`
+            : `${selectedCitizen.full_name} is now an Officer (Staff) and can sign in at /admin/login.`,
+        'success'
+      );
+      setPromoteOpen(false);
+      setSelectedCitizen(null);
+      await loadStaff();
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : 'Failed to promote user.',
+        'error'
+      );
+    } finally {
+      setPromoting(false);
+    }
+  };
+
+  const handleChangeMemberRole = async () => {
+    if (!roleModalTarget) return;
+    setSavingRole(true);
+    try {
+      await updateUserRole(roleModalTarget.id, targetNewRole);
+      showToast(
+        targetNewRole === 'citizen'
+          ? language === 'ne'
+            ? `${roleModalTarget.full_name} लाई नागरिक भूमिकामा परिवर्तन गरियो।`
+            : `${roleModalTarget.full_name} has been reverted to Citizen.`
+          : targetNewRole === 'super_admin'
+            ? language === 'ne'
+              ? `${roleModalTarget.full_name} लाई सुपर एडमिन बनाइयो।`
+              : `${roleModalTarget.full_name} promoted to Super Admin.`
+            : language === 'ne'
+              ? `${roleModalTarget.full_name} लाई अधिकृत/कर्मचारी बनाइयो।`
+              : `${roleModalTarget.full_name} updated to Officer (Staff).`,
+        'success'
+      );
+      setRoleModalTarget(null);
+      await loadStaff();
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : 'Failed to update role.',
+        'error'
+      );
+    } finally {
+      setSavingRole(false);
+    }
+  };
 
   const stats = useMemo(() => {
     const total = staffList.length;
@@ -337,7 +481,7 @@ export function StaffManagementPage(): React.ReactElement {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() =>
@@ -351,6 +495,19 @@ export function StaffManagementPage(): React.ReactElement {
               history
             </span>
             <span>{language === 'ne' ? 'अडिट लग' : 'Audit Logs'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void openPromoteModal()}
+            className="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container hover:opacity-90 active:scale-95 transition-all duration-150 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-xs"
+          >
+            <span className="material-symbols-outlined text-[18px]">
+              admin_panel_settings
+            </span>
+            <span>
+              {language === 'ne' ? 'प्रयोगकर्तालाई एडमिन बनाउनुहोस्' : 'Make User Admin'}
+            </span>
           </button>
 
           <button
@@ -602,7 +759,7 @@ export function StaffManagementPage(): React.ReactElement {
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-2 pt-1">
                   {!isSuper && (
                     <button
                       type="button"
@@ -613,6 +770,24 @@ export function StaffManagementPage(): React.ReactElement {
                         tune
                       </span>
                       <span>{t.adminStaff.editPermissions}</span>
+                    </button>
+                  )}
+
+                  {member.id !== profile?.id && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRoleModalTarget(member);
+                        setTargetNewRole(member.role);
+                      }}
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-tertiary-fixed/70 text-on-tertiary-fixed-variant hover:opacity-90 active:scale-95 transition-all text-xs font-semibold"
+                    >
+                      <span className="material-symbols-outlined text-[17px]">
+                        manage_accounts
+                      </span>
+                      <span>
+                        {language === 'ne' ? 'भूमिका बदल्नुहोस्' : 'Change Role'}
+                      </span>
                     </button>
                   )}
 
@@ -888,6 +1063,358 @@ export function StaffManagementPage(): React.ReactElement {
                 className="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary text-xs font-semibold disabled:opacity-60"
               >
                 {savingPerms ? t.common.loading : t.common.save}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Promote Existing User to Admin / Officer Modal */}
+      {promoteOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setPromoteOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg bg-surface-container-lowest rounded-2xl p-6 ambient-float border border-outline-variant/40 space-y-4 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-base font-bold text-on-surface">
+                  {language === 'ne'
+                    ? 'दर्ता प्रयोगकर्तालाई एडमिन / अधिकृत बनाउनुहोस्'
+                    : 'Promote Existing User to Admin / Officer'}
+                </h3>
+                <p className="text-xs text-on-surface-variant mt-0.5">
+                  {language === 'ne'
+                    ? 'कुनै पनि नागरिक खातालाई अधिकृत (Staff) वा सुपर एडमिन बनाउनुहोस्'
+                    : 'Assign Staff Officer or Super Admin access to any registered account'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPromoteOpen(false)}
+                className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0"
+              >
+                <span className="material-symbols-outlined text-[18px]">
+                  close
+                </span>
+              </button>
+            </div>
+
+            <form onSubmit={handlePromoteUser} className="space-y-4">
+              {/* Step 1: Search & pick user */}
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-on-surface block">
+                  {language === 'ne'
+                    ? '१. प्रयोगकर्ता छान्नुहोस् (नाम वा इमेल खोज्नुहोस्)'
+                    : '1. Select User Account (Search by name or email)'}
+                </label>
+                <div className="relative">
+                  <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">
+                    search
+                  </span>
+                  <input
+                    type="text"
+                    value={citizenSearch}
+                    onChange={(e) => setCitizenSearch(e.target.value)}
+                    placeholder={
+                      language === 'ne'
+                        ? 'नाम, इमेल वा वडा नम्बर...'
+                        : 'Search name, email, or ward...'
+                    }
+                    className="w-full h-10 pl-9 pr-3 rounded-xl bg-surface-container-low border border-outline-variant text-sm text-on-surface focus:border-primary focus:outline-none"
+                  />
+                </div>
+
+                <div className="max-h-44 overflow-y-auto space-y-1.5 rounded-xl border border-outline-variant/40 p-2 bg-surface-container-low/40">
+                  {citizensLoading ? (
+                    <p className="text-xs text-on-surface-variant text-center py-4">
+                      {t.common.loading}
+                    </p>
+                  ) : filteredPromoteCitizens.length === 0 ? (
+                    <p className="text-xs text-on-surface-variant text-center py-4">
+                      {language === 'ne'
+                        ? 'कुनै नागरिक खाता भेटिएन।'
+                        : 'No registered citizen accounts found.'}
+                    </p>
+                  ) : (
+                    filteredPromoteCitizens.map((c) => {
+                      const isPicked = selectedCitizen?.id === c.id;
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedCitizen(c);
+                            setPromoteWard(
+                              c.ward_number ? String(c.ward_number) : ''
+                            );
+                          }}
+                          className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+                            isPicked
+                              ? 'bg-primary-fixed/80 border-primary text-on-surface'
+                              : 'bg-surface-container-lowest/70 border-transparent hover:bg-surface-container'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-on-surface truncate">
+                              {c.full_name}
+                            </p>
+                            <p className="text-[11px] text-on-surface-variant truncate">
+                              {c.email}
+                              {c.ward_number
+                                ? ` • ${language === 'ne' ? `वडा नं. ${toNepaliDigits(c.ward_number)}` : `Ward No. ${c.ward_number}`}`
+                                : ''}
+                            </p>
+                          </div>
+                          {isPicked && (
+                            <span className="material-symbols-outlined icon-filled text-primary text-[20px] shrink-0">
+                              check_circle
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+
+              {/* Step 2: Role choice */}
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-on-surface block">
+                  {language === 'ne'
+                    ? '२. प्रदान गरिने भूमिका छान्नुहोस्'
+                    : '2. Choose Admin Role'}
+                </label>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setPromoteRole('staff')}
+                    className={`p-3 rounded-xl border text-left transition-all ${
+                      promoteRole === 'staff'
+                        ? 'bg-primary-fixed/70 border-primary'
+                        : 'bg-surface-container-low border-outline-variant/40 hover:bg-surface-container'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-primary font-bold text-xs">
+                      <span className="material-symbols-outlined text-[18px]">
+                        badge
+                      </span>
+                      <span>{t.adminStaff.wardOfficer}</span>
+                    </div>
+                    <p className="text-[11px] text-on-surface-variant mt-1">
+                      {language === 'ne'
+                        ? 'गुनासो व्यवस्थापन र तोकिएको अनुमति'
+                        : 'Manage complaints with scoped permissions'}
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setPromoteRole('super_admin')}
+                    className={`p-3 rounded-xl border text-left transition-all ${
+                      promoteRole === 'super_admin'
+                        ? 'bg-tertiary-fixed/80 border-tertiary'
+                        : 'bg-surface-container-low border-outline-variant/40 hover:bg-surface-container'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-tertiary font-bold text-xs">
+                      <span className="material-symbols-outlined text-[18px]">
+                        shield_person
+                      </span>
+                      <span>{t.app.superAdmin}</span>
+                    </div>
+                    <p className="text-[11px] text-on-surface-variant mt-1">
+                      {language === 'ne'
+                        ? 'पूर्ण प्रशासनिक अधिकार र सेटिङ'
+                        : 'Full admin access, staff & app settings'}
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              {/* Step 3: Optional Ward & Permissions for Staff */}
+              {promoteRole === 'staff' && (
+                <>
+                  <div>
+                    <label className="text-xs font-semibold text-on-surface block mb-1">
+                      {language === 'ne'
+                        ? 'वडा दायरा (वैकल्पिक)'
+                        : 'Ward Scope (Optional)'}
+                    </label>
+                    <select
+                      value={promoteWard}
+                      onChange={(e) => setPromoteWard(e.target.value)}
+                      className="w-full h-10 px-3 rounded-xl bg-surface-container-low border border-outline-variant text-sm text-on-surface"
+                    >
+                      <option value="">{t.common.allWards}</option>
+                      {wardOptions.map((w) => (
+                        <option key={w.wardNumber} value={w.wardNumber}>
+                          {language === 'ne' ? w.labelNe : w.labelEn}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-semibold text-on-surface mb-2">
+                      {language === 'ne' ? 'कर्मचारी अनुमतिहरू' : 'Officer Permissions'}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {ALL_PERMISSIONS.map((perm) => (
+                        <label
+                          key={perm.id}
+                          className="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low text-xs cursor-pointer"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={promotePerms.includes(perm.id)}
+                            onChange={() =>
+                              setPromotePerms((prev) =>
+                                toggleInArray(prev, perm.id)
+                              )
+                            }
+                            className="rounded border-outline text-primary-container"
+                          />
+                          <span className="text-on-surface">
+                            {language === 'ne' ? perm.labelNe : perm.labelEn}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setPromoteOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-on-surface-variant hover:bg-surface-container"
+                >
+                  {t.common.cancel}
+                </button>
+                <button
+                  type="submit"
+                  disabled={promoting || !selectedCitizen}
+                  className="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary disabled:opacity-50"
+                >
+                  {promoting
+                    ? t.common.loading
+                    : language === 'ne'
+                      ? 'भूमिका प्रदान गर्नुहोस्'
+                      : 'Assign Admin Role'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Change Existing Staff / Admin Role Modal */}
+      {roleModalTarget && (
+        <div
+          className="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setRoleModalTarget(null)}
+        >
+          <div
+            className="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 ambient-float border border-outline-variant/40 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-bold text-on-surface">
+                  {language === 'ne' ? 'भूमिका परिवर्तन गर्नुहोस्' : 'Change Account Role'}
+                </h3>
+                <p className="text-xs text-on-surface-variant mt-0.5">
+                  {roleModalTarget.full_name} ({roleModalTarget.email})
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRoleModalTarget(null)}
+                className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center"
+              >
+                <span className="material-symbols-outlined text-[18px]">
+                  close
+                </span>
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {(
+                [
+                  {
+                    role: 'super_admin' as UserRole,
+                    icon: 'shield_person',
+                    title: t.app.superAdmin,
+                    desc:
+                      language === 'ne'
+                        ? 'पूर्ण प्रशासनिक पहुँच (स्टाफ, सेटिङ र सबै मोड्युल)'
+                        : 'Full administrative control across all modules',
+                  },
+                  {
+                    role: 'staff' as UserRole,
+                    icon: 'badge',
+                    title: t.adminStaff.wardOfficer,
+                    desc:
+                      language === 'ne'
+                        ? 'गुनासो र वडा व्यवस्थापन अधिकृत'
+                        : 'Municipal officer with configurable permissions',
+                  },
+                  {
+                    role: 'citizen' as UserRole,
+                    icon: 'person',
+                    title: language === 'ne' ? 'नागरिक (एडमिन पहुँच हटाउनुहोस्)' : 'Citizen (Remove Admin Access)',
+                    desc:
+                      language === 'ne'
+                        ? 'साधारण नागरिक खातामा फर्काउनुहोस्'
+                        : 'Revert back to standard citizen portal access',
+                  },
+                ]
+              ).map((opt) => (
+                <button
+                  key={opt.role}
+                  type="button"
+                  onClick={() => setTargetNewRole(opt.role)}
+                  className={`w-full text-left p-3 rounded-xl border transition-all flex items-start gap-3 ${
+                    targetNewRole === opt.role
+                      ? 'bg-primary-fixed/70 border-primary'
+                      : 'bg-surface-container-low border-outline-variant/40 hover:bg-surface-container'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-primary mt-0.5">
+                    {opt.icon}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-on-surface">
+                      {opt.title}
+                    </p>
+                    <p className="text-[11px] text-on-surface-variant">
+                      {opt.desc}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setRoleModalTarget(null)}
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-on-surface-variant hover:bg-surface-container"
+              >
+                {t.common.cancel}
+              </button>
+              <button
+                type="button"
+                disabled={savingRole || targetNewRole === roleModalTarget.role}
+                onClick={() => void handleChangeMemberRole()}
+                className="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary disabled:opacity-50"
+              >
+                {savingRole ? t.common.loading : t.common.save}
               </button>
             </div>
           </div>

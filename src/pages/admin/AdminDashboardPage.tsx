@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { StatusBadge } from '../../components/shared/StatusBadge';
 import { useToast } from '../../components/shared/Toast';
 import { useAppSettings } from '../../contexts/AppSettingsContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import {
@@ -63,11 +64,14 @@ function formatRelativeTime(iso: string, language: 'ne' | 'en'): string {
 }
 
 export function AdminDashboardPage(): React.ReactElement {
+  const { profile } = useAuth();
   const { language, t } = useLanguage();
   const { isDark } = useTheme();
   const { wardOptions } = useAppSettings();
   const { showToast } = useToast();
   const navigate = useNavigate();
+
+  const isSuperAdmin = profile?.role === 'super_admin';
 
   const [period, setPeriod] = useState<PeriodKey>('month');
   const [loading, setLoading] = useState(true);
@@ -697,7 +701,11 @@ export function AdminDashboardPage(): React.ReactElement {
               </Link>
 
               <Link
-                to="/admin/complaints?status=pending"
+                to={
+                  isSuperAdmin
+                    ? '/admin/staff?action=promote'
+                    : '/admin/complaints?status=pending'
+                }
                 className="bg-surface-container-lowest rounded-xl p-4 ambient-card text-left hover:bg-surface-container-low transition-all duration-150 active:scale-95"
               >
                 <span className="w-10 h-10 rounded-xl bg-secondary-container text-secondary flex items-center justify-center mb-3">
@@ -707,7 +715,13 @@ export function AdminDashboardPage(): React.ReactElement {
                   {t.adminDashboard.assignOfficer}
                 </p>
                 <p className="text-xs text-on-surface-variant mt-0.5">
-                  {language === 'ne' ? 'विचाराधीन कार्य तोक्नुहोस्' : 'Route pending tasks'}
+                  {isSuperAdmin
+                    ? language === 'ne'
+                      ? 'प्रयोगकर्तालाई एडमिन/अधिकृत बनाउनुहोस्'
+                      : 'Promote users & manage officers'
+                    : language === 'ne'
+                      ? 'विचाराधीन कार्य तोक्नुहोस्'
+                      : 'Route pending tasks'}
                 </p>
               </Link>
 

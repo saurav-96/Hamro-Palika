@@ -33,6 +33,7 @@ import {
   type Profile,
   type StaffPermission,
   type StaffPermissionType,
+  type UserRole,
 } from '../types/database';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -677,6 +678,43 @@ export async function createStaffUser(
   }
 
   return data as { user: Profile; permissions: StaffPermission[] };
+}
+
+export async function updateUserRole(
+  userId: string,
+  newRole: UserRole,
+  options?: {
+    permissions?: StaffPermissionType[];
+    wardNumber?: number | null;
+  }
+): Promise<Profile> {
+  if (!isSupabaseConfigured) {
+    return demoUpdateProfile(userId, {
+      role: newRole,
+      ...(options?.wardNumber !== undefined
+        ? { ward_number: options.wardNumber }
+        : {}),
+      ...(newRole === 'staff' || newRole === 'super_admin'
+        ? { is_active: true }
+        : {}),
+    });
+  }
+  assertSupabaseConfigured();
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await (supabase.rpc as any)('set_user_role', {
+    p_user_id: userId,
+    p_new_role: newRole,
+    p_permissions:
+      newRole === 'staff' && options?.permissions ? options.permissions : null,
+    p_ward_number: options?.wardNumber ?? null,
+  });
+
+  if (error || !data) {
+    throw new Error(error?.message ?? 'Failed to update user role.');
+  }
+
+  return data as Profile;
 }
 
 export async function updateStaffPermissions(

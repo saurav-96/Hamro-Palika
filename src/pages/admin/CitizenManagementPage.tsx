@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { StatusBadge } from '../../components/shared/StatusBadge';
 import { useToast } from '../../components/shared/Toast';
 import { useAppSettings } from '../../contexts/AppSettingsContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import {
   getAllComplaints,
   getCitizens,
   toggleCitizenActive,
+  updateUserRole,
 } from '../../services/adminService';
 import {
   getCategoryMeta,
@@ -19,9 +21,12 @@ import {
 type ActiveFilter = 'all' | 'active' | 'restricted';
 
 export function CitizenManagementPage(): React.ReactElement {
+  const { profile } = useAuth();
   const { language, t } = useLanguage();
   const { wardOptions } = useAppSettings();
   const { showToast } = useToast();
+
+  const isSuperAdmin = profile?.role === 'super_admin';
 
   const [citizens, setCitizens] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -29,6 +34,10 @@ export function CitizenManagementPage(): React.ReactElement {
   const [statusFilter, setStatusFilter] = useState<ActiveFilter>('all');
   const [wardFilter, setWardFilter] = useState<number | 'all'>('all');
   const [togglingId, setTogglingId] = useState<string | null>(null);
+
+  const [promoteTarget, setPromoteTarget] = useState<Profile | null>(null);
+  const [promoteRole, setPromoteRole] = useState<'staff' | 'super_admin'>('staff');
+  const [promoting, setPromoting] = useState(false);
 
   const [profileModalCitizen, setProfileModalCitizen] =
     useState<Profile | null>(null);
@@ -129,6 +138,35 @@ export function CitizenManagementPage(): React.ReactElement {
       );
     } finally {
       setTogglingId(null);
+    }
+  };
+
+  const handlePromoteCitizen = async () => {
+    if (!promoteTarget) return;
+    setPromoting(true);
+    try {
+      await updateUserRole(promoteTarget.id, promoteRole, {
+        wardNumber: promoteTarget.ward_number,
+      });
+      setCitizens((prev) => prev.filter((c) => c.id !== promoteTarget.id));
+      showToast(
+        promoteRole === 'super_admin'
+          ? language === 'ne'
+            ? `${promoteTarget.full_name} लाई सुपर एडमिन बनाइयो। अब उहाँले /admin/login बाट लगइन गर्न सक्नुहुन्छ।`
+            : `${promoteTarget.full_name} is now a Super Admin and can sign in at /admin/login.`
+          : language === 'ne'
+            ? `${promoteTarget.full_name} लाई अधिकृत (Staff) बनाइयो। अब उहाँले /admin/login बाट लगइन गर्न सक्नुहुन्छ।`
+            : `${promoteTarget.full_name} is now an Officer (Staff) and can sign in at /admin/login.`,
+        'success'
+      );
+      setPromoteTarget(null);
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : 'Failed to promote user.',
+        'error'
+      );
+    } finally {
+      setPromoting(false);
     }
   };
 
@@ -423,6 +461,24 @@ export function CitizenManagementPage(): React.ReactElement {
                     <span>{t.adminCitizens.complaintHistory}</span>
                   </button>
 
+                  {isSuperAdmin && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPromoteTarget(citizen);
+                        setPromoteRole('staff');
+                      }}
+                      className="h-10 px-3 rounded-xl bg-primary-fixed text-primary text-xs font-semibold hover:bg-primary-container hover:text-on-primary active:scale-95 transition-all flex items-center justify-center gap-1.5"
+                    >
+                      <span className="material-symbols-outlined text-[18px]">
+                        admin_panel_settings
+                      </span>
+                      <span>
+                        {language === 'ne' ? 'एडमिन बनाउनुहोस्' : 'Make Admin'}
+                      </span>
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     disabled={togglingId === citizen.id}
@@ -592,6 +648,112 @@ export function CitizenManagementPage(): React.ReactElement {
                   );
                 })
               )}
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Promote Citizen to Admin Modal (Super Admin Only) */}
+      {promoteTarget && (
+        <div
+          className="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setPromoteTarget(null)}
+        >
+          <div
+            className="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 ambient-float border border-outline-variant/40 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-base font-bold text-on-surface">
+                  {language === 'ne'
+                    ? 'प्रयोगकर्तालाई एडमिन बनाउनुहोस्'
+                    : 'Make User Admin / Officer'}
+                </h3>
+                <p className="text-xs text-on-surface-variant mt-0.5">
+                  {promoteTarget.full_name} ({promoteTarget.email})
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPromoteTarget(null)}
+                className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0"
+              >
+                <span className="material-symbols-outlined text-[18px]">
+                  close
+                </span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setPromoteRole('staff')}
+                className={`p-3.5 rounded-xl border text-left transition-all flex items-start gap-3 ${
+                  promoteRole === 'staff'
+                    ? 'bg-primary-fixed/70 border-primary'
+                    : 'bg-surface-container-low border-outline-variant/40 hover:bg-surface-container'
+                }`}
+              >
+                <span className="material-symbols-outlined text-primary mt-0.5">
+                  badge
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-on-surface">
+                    {t.adminStaff.wardOfficer}
+                  </p>
+                  <p className="text-[11px] text-on-surface-variant mt-0.5">
+                    {language === 'ne'
+                      ? 'गुनासो व्यवस्थापन, जवाफ र विश्लेषण पहुँच (स्टाफ पेजबाट अनुमति परिमार्जन गर्न सकिन्छ)'
+                      : 'Manage complaints, respond to citizens, and view analytics (permissions customizable in Staff page)'}
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPromoteRole('super_admin')}
+                className={`p-3.5 rounded-xl border text-left transition-all flex items-start gap-3 ${
+                  promoteRole === 'super_admin'
+                    ? 'bg-tertiary-fixed/80 border-tertiary'
+                    : 'bg-surface-container-low border-outline-variant/40 hover:bg-surface-container'
+                }`}
+              >
+                <span className="material-symbols-outlined text-tertiary mt-0.5">
+                  shield_person
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-on-surface">
+                    {t.app.superAdmin}
+                  </p>
+                  <p className="text-[11px] text-on-surface-variant mt-0.5">
+                    {language === 'ne'
+                      ? 'पूर्ण प्रशासनिक अधिकार, कर्मचारी र एप सेटिङ व्यवस्थापन'
+                      : 'Full administrative access including Staff Management and App Settings'}
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setPromoteTarget(null)}
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-on-surface-variant hover:bg-surface-container"
+              >
+                {t.common.cancel}
+              </button>
+              <button
+                type="button"
+                disabled={promoting}
+                onClick={() => void handlePromoteCitizen()}
+                className="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary disabled:opacity-50"
+              >
+                {promoting
+                  ? t.common.loading
+                  : language === 'ne'
+                    ? 'एडमिन बनाउनुहोस्'
+                    : 'Confirm & Promote'}
+              </button>
             </div>
           </div>
         </div>
