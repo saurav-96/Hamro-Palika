@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useToast } from '../../components/shared/Toast';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useTheme } from '../../contexts/ThemeContext';
 import {
   getCategoryAnalytics,
   type CategoryAnalyticsRow,
@@ -11,7 +12,8 @@ import { getCategoryMeta, toNepaliDigits } from '../../types/database';
 
 type RangeKey = '30d' | '7d' | '90d' | 'all';
 
-const DONUT_COLORS = ['#1769aa', '#006d3e', '#955700', '#75db9b', '#9dcaff'];
+const DONUT_COLORS_LIGHT = ['#1769aa', '#006d3e', '#955700', '#75db9b', '#9dcaff'];
+const DONUT_COLORS_DARK = ['#3b82f6', '#34d399', '#f59e42', '#a78bfa', '#60a5ff'];
 
 function getRange(key: RangeKey): DateRangeFilter {
   if (key === 'all') return {};
@@ -24,6 +26,7 @@ function getRange(key: RangeKey): DateRangeFilter {
 
 export function CategoryAnalyticsPage(): React.ReactElement {
   const { language, t } = useLanguage();
+  const { isDark } = useTheme();
   const { showToast } = useToast();
 
   const [rangeKey, setRangeKey] = useState<RangeKey>('30d');
@@ -79,13 +82,15 @@ export function CategoryAnalyticsPage(): React.ReactElement {
       .slice(4)
       .reduce((acc, item) => acc + item.total, 0);
 
+    const palette = isDark ? DONUT_COLORS_DARK : DONUT_COLORS_LIGHT;
+
     const groups: Array<{ label: string; count: number; color: string }> =
       topFour.map((item, idx) => {
         const meta = getCategoryMeta(item.category);
         return {
           label: language === 'ne' ? meta.labelNe : meta.labelEn,
           count: item.total,
-          color: DONUT_COLORS[idx],
+          color: palette[idx],
         };
       });
 
@@ -93,7 +98,7 @@ export function CategoryAnalyticsPage(): React.ReactElement {
       groups.push({
         label: language === 'ne' ? 'अन्य वर्गहरू' : 'Other Categories',
         count: restCount,
-        color: DONUT_COLORS[4],
+        color: palette[4],
       });
     }
 
@@ -110,7 +115,7 @@ export function CategoryAnalyticsPage(): React.ReactElement {
       offset += dash;
       return slice;
     });
-  }, [rows, summary.total, language]);
+  }, [rows, summary.total, language, isDark]);
 
   const maxCategoryTotal = Math.max(1, rows[0]?.total ?? 1);
 

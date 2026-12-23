@@ -64,66 +64,66 @@ html.light {
   --md-inverse-on-surface: 234 241 255;        /* #eaf1ff */
 }
 
-/* Deep Civic Midnight — Material Design 3 Dark Theme */
+/* Obsidian Glass & Sapphire-Amber Aurora — Dark Theme */
 html.dark {
   color-scheme: dark;
 
-  /* Luminous Alpine-Sky Primary */
-  --md-primary: 102 186 255;               /* #66baff */
-  --md-primary-container: 26 117 194;      /* #1a75c2 */
-  --md-on-primary: 4 27 51;                /* #041b33 */
-  --md-on-primary-container: 238 247 255;  /* #eef7ff */
-  --md-primary-fixed: 20 53 89;            /* #143559 */
-  --md-primary-fixed-dim: 35 83 135;       /* #235387 */
-  --md-on-primary-fixed: 217 236 255;      /* #d9ecff */
-  --md-on-primary-fixed-variant: 158 210 255; /* #9ed2ff */
-  --md-surface-tint: 102 186 255;          /* #66baff */
+  /* Luminous Electric Sapphire Primary */
+  --md-primary: 96 165 255;                /* #60a5ff */
+  --md-primary-container: 45 118 246;      /* #2d76f6 */
+  --md-on-primary: 5 11 24;                /* #050b18 */
+  --md-on-primary-container: 255 255 255;  /* #ffffff */
+  --md-primary-fixed: 22 39 74;            /* #16274a */
+  --md-primary-fixed-dim: 35 62 115;       /* #233e73 */
+  --md-on-primary-fixed: 224 238 255;      /* #e0eeff */
+  --md-on-primary-fixed-variant: 147 197 253; /* #93c5fd */
+  --md-surface-tint: 59 130 246;           /* #3b82f6 */
   --md-inverse-primary: 0 80 135;          /* #005087 */
 
-  /* Vibrant Mint-Emerald Secondary */
-  --md-secondary: 75 227 154;              /* #4be39a */
-  --md-secondary-container: 15 68 44;      /* #0f442c */
-  --md-on-secondary: 0 41 20;              /* #002914 */
-  --md-on-secondary-container: 152 250 198;/* #98fac6 */
-  --md-secondary-fixed: 18 82 53;          /* #125235 */
-  --md-secondary-fixed-dim: 27 109 71;     /* #1b6d47 */
-  --md-on-secondary-fixed: 194 255 222;    /* #c2ffde */
-  --md-on-secondary-fixed-variant: 132 245 186; /* #84f5ba */
+  /* Luminous Emerald-Mint Secondary */
+  --md-secondary: 52 211 153;              /* #34d399 */
+  --md-secondary-container: 13 48 40;      /* #0d3028 */
+  --md-on-secondary: 2 34 22;              /* #022216 */
+  --md-on-secondary-container: 134 239 172;/* #86efac */
+  --md-secondary-fixed: 16 58 47;          /* #103a2f */
+  --md-secondary-fixed-dim: 24 84 68;      /* #185444 */
+  --md-on-secondary-fixed: 196 255 224;    /* #c4ffe0 */
+  --md-on-secondary-fixed-variant: 110 231 183; /* #6ee7b7 */
 
-  /* Warm Golden-Amber Tertiary */
-  --md-tertiary: 255 190 118;              /* #ffbe76 */
-  --md-tertiary-container: 105 60 8;       /* #693c08 */
-  --md-on-tertiary: 54 27 0;               /* #361b00 */
-  --md-on-tertiary-container: 255 227 196; /* #ffe3c4 */
-  --md-tertiary-fixed: 54 34 11;           /* #36220b */
-  --md-tertiary-fixed-dim: 97 58 15;       /* #613a0f */
-  --md-on-tertiary-fixed: 255 230 202;     /* #ffe6ca */
-  --md-on-tertiary-fixed-variant: 255 198 135; /* #ffc687 */
+  /* Warm Sunset Amber-Coral Tertiary */
+  --md-tertiary: 245 158 66;               /* #f59e42 */
+  --md-tertiary-container: 194 92 34;      /* #c25c22 */
+  --md-on-tertiary: 48 20 0;               /* #301400 */
+  --md-on-tertiary-container: 255 232 210; /* #ffe8d2 */
+  --md-tertiary-fixed: 48 26 16;           /* #301a10 */
+  --md-tertiary-fixed-dim: 88 46 24;       /* #582e18 */
+  --md-on-tertiary-fixed: 255 226 198;     /* #ffe2c6 */
+  --md-on-tertiary-fixed-variant: 255 184 108; /* #ffb86c */
 
-  /* Soft Coral-Crimson Error */
-  --md-error: 255 137 125;                 /* #ff897d */
-  --md-on-error: 86 0 7;                   /* #560007 */
-  --md-error-container: 92 20 24;          /* #5c1418 */
-  --md-on-error-container: 255 218 214;    /* #ffdad6 */
+  /* Luminous Coral-Rose Error */
+  --md-error: 251 113 133;                 /* #fb7185 */
+  --md-on-error: 72 5 18;                  /* #480512 */
+  --md-error-container: 72 20 34;          /* #481422 */
+  --md-on-error-container: 255 214 221;    /* #ffd6dd */
 
-  /* Velvety Deep Midnight Navy Surfaces */
-  --md-surface: 7 17 31;                   /* #07111f */
-  --md-background: 7 17 31;                /* #07111f */
-  --md-surface-bright: 24 41 66;           /* #182942 */
-  --md-surface-container-lowest: 13 26 45; /* #0d1a2d */
-  --md-surface-container-low: 18 35 59;    /* #12233b */
-  --md-surface-container: 23 44 74;        /* #172c4a */
-  --md-surface-container-high: 30 56 91;   /* #1e385b */
-  --md-surface-container-highest: 39 68 107;/* #27446b */
-  --md-surface-variant: 39 68 107;         /* #27446b */
-  --md-surface-dim: 5 12 22;               /* #050c16 */
-  --md-on-surface: 235 243 255;            /* #ebf3ff */
-  --md-on-background: 235 243 255;         /* #ebf3ff */
-  --md-on-surface-variant: 168 190 218;    /* #a8beda */
-  --md-outline: 84 112 146;                /* #547092 */
-  --md-outline-variant: 39 62 92;          /* #273e5c */
-  --md-inverse-surface: 224 236 252;       /* #e0ecfc */
-  --md-inverse-on-surface: 13 26 45;       /* #0d1a2d */
+  /* Ultra-Deep Obsidian Glass Surfaces */
+  --md-surface: 4 7 17;                    /* #040711 */
+  --md-background: 4 7 17;                 /* #040711 */
+  --md-surface-bright: 24 34 58;           /* #18223a */
+  --md-surface-container-lowest: 10 15 28; /* #0a0f1c */
+  --md-surface-container-low: 16 23 40;    /* #101728 */
+  --md-surface-container: 22 31 54;        /* #161f36 */
+  --md-surface-container-high: 30 42 71;   /* #1e2a47 */
+  --md-surface-container-highest: 39 54 90;/* #27365a */
+  --md-surface-variant: 39 54 90;          /* #27365a */
+  --md-surface-dim: 3 5 12;                /* #03050c */
+  --md-on-surface: 244 247 255;            /* #f4f7ff */
+  --md-on-background: 244 247 255;         /* #f4f7ff */
+  --md-on-surface-variant: 145 158 188;    /* #919ebc */
+  --md-outline: 74 88 120;                 /* #4a5878 */
+  --md-outline-variant: 38 49 74;          /* #26314a */
+  --md-inverse-surface: 230 238 255;       /* #e6eeff */
+  --md-inverse-on-surface: 10 15 28;       /* #0a0f1c */
 }
 
 @layer base {
@@ -137,35 +137,144 @@ html.dark {
     min-height: 100dvh;
   }
 
-  /* Atmospheric subtle civic aurora in dark mode */
+  /* Obsidian Aurora Ambient Canvas (electric sapphire top-right + warm sunset amber mid-right) */
   html.dark body {
+    background-color: #040711;
     background-image:
-      radial-gradient(60rem 40rem at 8% -8%, rgba(35, 134, 224, 0.14), transparent 60%),
-      radial-gradient(50rem 36rem at 92% 4%, rgba(75, 227, 154, 0.08), transparent 55%),
-      radial-gradient(45rem 30rem at 50% 105%, rgba(26, 117, 194, 0.10), transparent 60%);
+      radial-gradient(54rem 42rem at 96% 4%, rgba(36, 118, 255, 0.36), rgba(29, 78, 216, 0.12) 44%, transparent 72%),
+      radial-gradient(46rem 38rem at 100% 54%, rgba(235, 108, 44, 0.33), rgba(188, 68, 30, 0.13) 42%, transparent 70%),
+      radial-gradient(42rem 36rem at 76% 30%, rgba(114, 72, 232, 0.16), transparent 64%),
+      radial-gradient(46rem 34rem at 4% 96%, rgba(30, 82, 184, 0.16), transparent 62%);
     background-attachment: fixed;
+    background-repeat: no-repeat;
   }
 }
 
-/* Keep primary-container CTA buttons crisp white in dark mode */
-html.dark .bg-primary-container.text-on-primary {
-  color: rgb(var(--md-on-primary-container));
+/* Let the fixed obsidian aurora canvas shine behind full-page wrappers in dark mode */
+html.dark .bg-background {
+  background-color: transparent;
 }
 
-/* Keep sticky headers glassmorphic and crisp in dark mode */
-html.dark header.bg-surface {
-  background-color: rgba(10, 21, 38, 0.88);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(102, 186, 255, 0.12);
+/* Translucent Obsidian Glass Bento Cards */
+html.dark div.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
+html.dark article.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
+html.dark section.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
+html.dark a.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
+html.dark button.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']) {
+  background-color: rgba(10, 15, 29, 0.70);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle electric sapphire rim illumination on hover for interactive glass tiles */
+html.dark a.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']):hover,
+html.dark button.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']):hover,
+html.dark article.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']):hover {
+  border-color: rgba(96, 165, 255, 0.28);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.58),
+    0 0 24px rgba(45, 118, 246, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Crisp obsidian glass form inputs in dark mode */
+html.dark input.bg-surface-container-lowest,
+html.dark textarea.bg-surface-container-lowest,
+html.dark select.bg-surface-container-lowest {
+  background-color: rgba(8, 12, 24, 0.82);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark input.bg-surface-container-lowest:focus,
+html.dark textarea.bg-surface-container-lowest:focus,
+html.dark select.bg-surface-container-lowest:focus {
+  border-color: rgba(96, 165, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(45, 118, 246, 0.24);
+}
+
+/* Glowing electric sapphire primary buttons & active nav pills in dark mode */
+html.dark .bg-primary-container {
+  background-image: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow:
+    0 6px 22px rgba(45, 118, 246, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+html.dark .bg-primary-container.text-on-primary,
+html.dark .bg-primary-container .text-on-primary {
+  color: #ffffff;
+}
+
+/* Frosted obsidian sticky header & mobile bottom navigation */
+html.dark header.bg-surface,
+html.dark header[class*='bg-surface/'] {
+  background-color: rgba(6, 10, 21, 0.76);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+html.dark nav.bg-surface-container-lowest {
+  background-color: rgba(7, 11, 23, 0.84);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* Obsidian Glass Citizen Hero Card (matches reference greeting bento card) */
+html.dark .citizen-hero-card {
+  background-color: rgba(10, 15, 30, 0.74);
+  background-image:
+    radial-gradient(28rem 18rem at 88% 12%, rgba(56, 132, 255, 0.26), transparent 65%),
+    radial-gradient(22rem 16rem at 14% 100%, rgba(114, 72, 232, 0.18), transparent 65%);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+html.dark .citizen-hero-gradient {
+  opacity: 0;
+}
+
+html.dark .citizen-hero-cta {
+  background-image: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  box-shadow:
+    0 8px 26px rgba(45, 118, 246, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Neon-luminous vertical & horizontal chart bars in dark mode */
+html.dark .dark-glow-bar-v {
+  background-image: linear-gradient(180deg, #60a5ff 0%, #2563eb 78%, rgba(37, 99, 235, 0.35) 100%);
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.48);
+}
+
+html.dark .dark-glow-bar-h {
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.36);
+}
+
+html.dark .dark-glow-ring {
+  filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.38));
 }
 
 /* Dark-mode map tiles (OpenStreetMap) */
 html.dark .leaflet-tile-pane {
-  filter: brightness(0.84) invert(1) contrast(0.94) hue-rotate(200deg) saturate(0.72);
+  filter: brightness(0.80) invert(1) contrast(0.96) hue-rotate(205deg) saturate(0.76);
 }
 
 html.dark .leaflet-container {
-  background: #0b1728;
+  background: #070b18;
 }
 
 .material-symbols-outlined {
@@ -185,8 +294,8 @@ html.dark .leaflet-container {
 html.dark .ambient-card,
 html.dark .ambient-card-shadow {
   box-shadow:
-    0px 8px 24px rgba(0, 6, 16, 0.42),
-    inset 0 1px 0 rgba(168, 208, 255, 0.07);
+    0px 12px 34px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .ambient-button-shadow {
@@ -195,8 +304,8 @@ html.dark .ambient-card-shadow {
 
 html.dark .ambient-button-shadow {
   box-shadow:
-    0px 8px 22px rgba(26, 117, 194, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0px 8px 26px rgba(45, 118, 246, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .ambient-float,
@@ -207,8 +316,8 @@ html.dark .ambient-button-shadow {
 html.dark .ambient-float,
 html.dark .nav-shadow {
   box-shadow:
-    0px 14px 36px rgba(0, 5, 14, 0.62),
-    inset 0 1px 0 rgba(168, 208, 255, 0.10);
+    0px 20px 48px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -65,7 +65,7 @@ export function ThemeToggle({
         aria-label={toggleLabel}
         title={toggleLabel}
         data-theme-state={theme}
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/50 text-xs font-semibold text-on-surface transition-all duration-200 active:scale-95 ${className}`}
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/50 dark:bg-surface-container-low/80 dark:border-white/10 dark:hover:border-primary/40 text-xs font-semibold text-on-surface transition-all duration-200 active:scale-95 ${className}`}
       >
         <span
           className={`material-symbols-outlined icon-filled text-[17px] transition-transform duration-300 ${
@@ -86,7 +86,7 @@ export function ThemeToggle({
       aria-label={toggleLabel}
       title={toggleLabel}
       data-theme-state={theme}
-      className={`w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 flex items-center justify-center transition-all duration-200 active:scale-95 ${
+      className={`w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 dark:bg-surface-container-low/80 dark:border-white/10 dark:hover:border-primary/40 dark:shadow-[0_0_16px_rgba(45,118,246,0.16)] flex items-center justify-center transition-all duration-200 active:scale-95 ${
         isDark ? 'text-tertiary' : 'text-primary'
       } ${className}`}
     >

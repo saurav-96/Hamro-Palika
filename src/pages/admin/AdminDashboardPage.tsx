@@ -4,6 +4,7 @@ import { StatusBadge } from '../../components/shared/StatusBadge';
 import { useToast } from '../../components/shared/Toast';
 import { useAppSettings } from '../../contexts/AppSettingsContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useTheme } from '../../contexts/ThemeContext';
 import {
   getAdminDashboardStats,
   getAllComplaints,
@@ -63,6 +64,7 @@ function formatRelativeTime(iso: string, language: 'ne' | 'en'): string {
 
 export function AdminDashboardPage(): React.ReactElement {
   const { language, t } = useLanguage();
+  const { isDark } = useTheme();
   const { wardOptions } = useAppSettings();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -146,7 +148,9 @@ export function AdminDashboardPage(): React.ReactElement {
   // Compute CSS conic-gradient for Status Distribution donut chart
   const donutBackground = useMemo(() => {
     if (stats.total === 0) {
-      return 'conic-gradient(#e6eeff 0% 100%)';
+      return isDark
+        ? 'conic-gradient(rgba(38, 49, 74, 0.85) 0% 100%)'
+        : 'conic-gradient(#e6eeff 0% 100%)';
     }
     const total = stats.total;
     const pResolved = (stats.resolved / total) * 100;
@@ -159,6 +163,16 @@ export function AdminDashboardPage(): React.ReactElement {
     const s3 = s2 + pPending;
     const s4 = s3 + pReviewing;
 
+    if (isDark) {
+      return `conic-gradient(
+        #34d399 0% ${s1.toFixed(1)}%,
+        #3b82f6 ${s1.toFixed(1)}% ${s2.toFixed(1)}%,
+        #f59e42 ${s2.toFixed(1)}% ${s3.toFixed(1)}%,
+        #a78bfa ${s3.toFixed(1)}% ${s4.toFixed(1)}%,
+        #fb7185 ${s4.toFixed(1)}% 100%
+      )`;
+    }
+
     return `conic-gradient(
       #006d3e 0% ${s1.toFixed(1)}%,
       #0261a2 ${s1.toFixed(1)}% ${s2.toFixed(1)}%,
@@ -166,7 +180,7 @@ export function AdminDashboardPage(): React.ReactElement {
       #955700 ${s3.toFixed(1)}% ${s4.toFixed(1)}%,
       #ba1a1a ${s4.toFixed(1)}% 100%
     )`;
-  }, [stats]);
+  }, [stats, isDark]);
 
   // Top ward calculation
   const wardCountsMap = useMemo(() => {
@@ -450,7 +464,7 @@ export function AdminDashboardPage(): React.ReactElement {
                     </div>
                     <div className="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
                       <div
-                        className={`h-full ${barColor} rounded-full transition-all duration-500`}
+                        className={`h-full ${barColor} dark-glow-bar-h rounded-full transition-all duration-500`}
                         style={{ width: `${Math.max(pct, 2)}%` }}
                       />
                     </div>
@@ -480,10 +494,10 @@ export function AdminDashboardPage(): React.ReactElement {
 
           <div className="flex flex-col sm:flex-row items-center gap-6">
             <div
-              className="relative w-40 h-40 rounded-full shrink-0 flex items-center justify-center transition-all duration-500"
+              className="dark-glow-ring relative w-40 h-40 rounded-full shrink-0 flex items-center justify-center transition-all duration-500"
               style={{ background: donutBackground }}
             >
-              <div className="w-24 h-24 rounded-full bg-surface-container-lowest flex flex-col items-center justify-center shadow-sm">
+              <div className="w-24 h-24 rounded-full bg-surface-container-lowest dark:bg-[#080d1b] flex flex-col items-center justify-center shadow-sm">
                 <span className="text-xl font-bold text-on-surface">
                   {Math.round(stats.resolutionRate)}%
                 </span>
@@ -633,10 +647,10 @@ export function AdminDashboardPage(): React.ReactElement {
                   <div
                     className={`w-full rounded-t-lg transition-all duration-500 ${
                       isPeak
-                        ? 'bg-primary-container'
+                        ? 'bg-primary-container dark-glow-bar-v'
                         : idx === 2
-                          ? 'bg-primary-fixed-dim'
-                          : 'bg-surface-container-high'
+                          ? 'bg-primary-fixed-dim dark-glow-bar-v'
+                          : 'bg-surface-container-high dark-glow-bar-v opacity-85'
                     }`}
                     style={{ height: `${heightPct}%` }}
                   />
