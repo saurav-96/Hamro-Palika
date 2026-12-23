@@ -137,26 +137,23 @@ html.dark {
     min-height: 100dvh;
   }
 
-  /* Obsidian Aurora Ambient Canvas — luminous sapphire, violet & sunset-amber orbs refracting through frosted glass */
+  /* Clean Deep Obsidian Background (crisp #040711 with subtle far-right edge glow only — no blurry haze across canvas) */
   html.dark body {
     background-color: #040711;
     background-image:
-      radial-gradient(56rem 42rem at 94% 4%, rgba(45, 130, 255, 0.44), rgba(29, 78, 216, 0.16) 44%, transparent 72%),
-      radial-gradient(50rem 40rem at 98% 56%, rgba(242, 112, 46, 0.40), rgba(194, 72, 34, 0.16) 42%, transparent 70%),
-      radial-gradient(46rem 36rem at 54% 34%, rgba(124, 77, 255, 0.22), rgba(79, 70, 229, 0.08) 48%, transparent 70%),
-      radial-gradient(48rem 36rem at 10% 18%, rgba(38, 118, 246, 0.24), transparent 64%),
-      radial-gradient(52rem 36rem at 18% 92%, rgba(32, 152, 224, 0.20), transparent 65%);
+      radial-gradient(36rem 28rem at 100% 0%, rgba(36, 118, 255, 0.28), transparent 62%),
+      radial-gradient(30rem 26rem at 100% 54%, rgba(235, 108, 44, 0.26), transparent 60%);
     background-attachment: fixed;
     background-repeat: no-repeat;
   }
 }
 
-/* Let the fixed obsidian aurora canvas shine behind full-page wrappers in dark mode */
+/* Let the clean obsidian canvas show cleanly behind page wrappers in dark mode */
 html.dark .bg-background {
   background-color: transparent;
 }
 
-/* Liquid Frosted-Glass Bento Cards (Translucent crystal sheen + crisp specular bevel rim) */
+/* Frosted Transparent Glass Effect — Element Cards Only */
 html.dark div.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
 html.dark article.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
 html.dark section.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
@@ -170,13 +167,13 @@ html.dark button.bg-surface-container-lowest[class*='rounded-']:not([class*='dar
     rgba(255, 255, 255, 0.01) 68%,
     rgba(147, 197, 253, 0.06) 100%
   );
-  backdrop-filter: blur(28px) saturate(185%) brightness(1.06);
-  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(1.06);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-top-color: rgba(255, 255, 255, 0.24);
   border-left-color: rgba(255, 255, 255, 0.18);
   box-shadow:
-    0 14px 38px rgba(0, 0, 0, 0.44),
+    0 14px 36px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     inset 1px 0 0 rgba(255, 255, 255, 0.08),
     inset 0 -1px 0 rgba(255, 255, 255, 0.04);
@@ -187,7 +184,7 @@ html.dark button.bg-surface-container-lowest[class*='rounded-']:not([class*='dar
     transform 220ms ease;
 }
 
-/* Interactive liquid-glass hover shimmer & gentle elevation */
+/* Interactive frosted-glass card hover shimmer */
 html.dark a.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']):hover,
 html.dark button.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']):hover,
 html.dark article.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']):hover {
@@ -206,37 +203,18 @@ html.dark article.bg-surface-container-lowest[class*='rounded-']:not([class*='da
     inset 0 1px 0 rgba(255, 255, 255, 0.30);
 }
 
-/* Smoked-glass secondary containers & frosted pills in dark mode */
-html.dark .bg-surface-container-low[class*='rounded-']:not(input):not(textarea):not(select) {
-  background-color: rgba(18, 28, 52, 0.46);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-/* Subtle glass rim highlight on icon wells inside cards */
-html.dark .bg-primary-fixed[class*='rounded-'],
-html.dark .bg-secondary-container[class*='rounded-'],
-html.dark .bg-tertiary-fixed[class*='rounded-'] {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-/* Smoked translucent glass form inputs in dark mode */
+/* Crisp dark inputs inside glass cards */
 html.dark input.bg-surface-container-lowest,
 html.dark textarea.bg-surface-container-lowest,
 html.dark select.bg-surface-container-lowest {
-  background-color: rgba(10, 16, 32, 0.52);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(8, 12, 24, 0.72);
   border-color: rgba(255, 255, 255, 0.16);
 }
 
 html.dark input.bg-surface-container-lowest:focus,
 html.dark textarea.bg-surface-container-lowest:focus,
 html.dark select.bg-surface-container-lowest:focus {
-  background-color: rgba(12, 20, 40, 0.68);
+  background-color: rgba(10, 16, 32, 0.85);
   border-color: rgba(96, 165, 255, 0.70);
   box-shadow: 0 0 0 3px rgba(45, 118, 246, 0.26);
 }
@@ -254,53 +232,41 @@ html.dark .bg-primary-container .text-on-primary {
   color: #ffffff;
 }
 
-/* Frosted crystal sticky header & mobile bottom navigation */
+/* Clean dark header & mobile bottom navigation */
 html.dark header.bg-surface,
 html.dark header[class*='bg-surface/'] {
-  background-color: rgba(8, 13, 27, 0.52);
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(255, 255, 255, 0.01) 100%
-  );
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.42),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  background-color: rgba(6, 10, 21, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
 }
 
 html.dark nav.bg-surface-container-lowest {
-  background-color: rgba(9, 14, 29, 0.62);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 -10px 32px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  background-color: rgba(7, 11, 23, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.50);
 }
 
-/* Frosted Liquid-Glass Citizen Hero Card */
+/* Frosted Transparent Glass Citizen Hero Card */
 html.dark .citizen-hero-card {
-  background-color: rgba(14, 23, 45, 0.38);
-  background-image:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.13) 0%,
-      rgba(255, 255, 255, 0.03) 42%,
-      rgba(96, 165, 255, 0.08) 100%
-    ),
-    radial-gradient(28rem 18rem at 88% 12%, rgba(56, 132, 255, 0.24), transparent 65%),
-    radial-gradient(22rem 16rem at 14% 100%, rgba(124, 77, 255, 0.18), transparent 65%);
-  backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
-  -webkit-backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
+  background-color: rgba(14, 22, 42, 0.36);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 42%,
+    rgba(96, 165, 255, 0.07) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-top-color: rgba(255, 255, 255, 0.28);
   border-left-color: rgba(255, 255, 255, 0.20);
   box-shadow:
-    0 18px 44px rgba(0, 0, 0, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 16px 40px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
     inset 1px 0 0 rgba(255, 255, 255, 0.10);
 }
 
