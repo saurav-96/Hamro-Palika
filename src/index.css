@@ -137,14 +137,15 @@ html.dark {
     min-height: 100dvh;
   }
 
-  /* Obsidian Aurora Ambient Canvas (electric sapphire top-right + warm sunset amber mid-right) */
+  /* Obsidian Aurora Ambient Canvas — luminous sapphire, violet & sunset-amber orbs refracting through frosted glass */
   html.dark body {
     background-color: #040711;
     background-image:
-      radial-gradient(54rem 42rem at 96% 4%, rgba(36, 118, 255, 0.36), rgba(29, 78, 216, 0.12) 44%, transparent 72%),
-      radial-gradient(46rem 38rem at 100% 54%, rgba(235, 108, 44, 0.33), rgba(188, 68, 30, 0.13) 42%, transparent 70%),
-      radial-gradient(42rem 36rem at 76% 30%, rgba(114, 72, 232, 0.16), transparent 64%),
-      radial-gradient(46rem 34rem at 4% 96%, rgba(30, 82, 184, 0.16), transparent 62%);
+      radial-gradient(56rem 42rem at 94% 4%, rgba(45, 130, 255, 0.44), rgba(29, 78, 216, 0.16) 44%, transparent 72%),
+      radial-gradient(50rem 40rem at 98% 56%, rgba(242, 112, 46, 0.40), rgba(194, 72, 34, 0.16) 42%, transparent 70%),
+      radial-gradient(46rem 36rem at 54% 34%, rgba(124, 77, 255, 0.22), rgba(79, 70, 229, 0.08) 48%, transparent 70%),
+      radial-gradient(48rem 36rem at 10% 18%, rgba(38, 118, 246, 0.24), transparent 64%),
+      radial-gradient(52rem 36rem at 18% 92%, rgba(32, 152, 224, 0.20), transparent 65%);
     background-attachment: fixed;
     background-repeat: no-repeat;
   }
@@ -155,53 +156,97 @@ html.dark .bg-background {
   background-color: transparent;
 }
 
-/* Translucent Obsidian Glass Bento Cards */
+/* Liquid Frosted-Glass Bento Cards (Translucent crystal sheen + crisp specular bevel rim) */
 html.dark div.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
 html.dark article.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
 html.dark section.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
 html.dark a.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']),
 html.dark button.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']) {
-  background-color: rgba(10, 15, 29, 0.70);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.085);
+  background-color: rgba(14, 22, 42, 0.34);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.035) 38%,
+    rgba(255, 255, 255, 0.01) 68%,
+    rgba(147, 197, 253, 0.06) 100%
+  );
+  backdrop-filter: blur(28px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.24);
+  border-left-color: rgba(255, 255, 255, 0.18);
   box-shadow:
-    0 12px 34px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 14px 38px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
 }
 
-/* Subtle electric sapphire rim illumination on hover for interactive glass tiles */
+/* Interactive liquid-glass hover shimmer & gentle elevation */
 html.dark a.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']):hover,
 html.dark button.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']):hover,
 html.dark article.bg-surface-container-lowest[class*='rounded-']:not([class*='dark:bg-']):hover {
-  border-color: rgba(96, 165, 255, 0.28);
+  background-color: rgba(20, 31, 58, 0.44);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(96, 165, 255, 0.08) 100%
+  );
+  border-color: rgba(147, 197, 253, 0.34);
+  border-top-color: rgba(255, 255, 255, 0.36);
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.58),
-    0 0 24px rgba(45, 118, 246, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 18px 42px rgba(0, 0, 0, 0.50),
+    0 0 28px rgba(45, 118, 246, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
 }
 
-/* Crisp obsidian glass form inputs in dark mode */
+/* Smoked-glass secondary containers & frosted pills in dark mode */
+html.dark .bg-surface-container-low[class*='rounded-']:not(input):not(textarea):not(select) {
+  background-color: rgba(18, 28, 52, 0.46);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Subtle glass rim highlight on icon wells inside cards */
+html.dark .bg-primary-fixed[class*='rounded-'],
+html.dark .bg-secondary-container[class*='rounded-'],
+html.dark .bg-tertiary-fixed[class*='rounded-'] {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Smoked translucent glass form inputs in dark mode */
 html.dark input.bg-surface-container-lowest,
 html.dark textarea.bg-surface-container-lowest,
 html.dark select.bg-surface-container-lowest {
-  background-color: rgba(8, 12, 24, 0.82);
-  border-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(10, 16, 32, 0.52);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 html.dark input.bg-surface-container-lowest:focus,
 html.dark textarea.bg-surface-container-lowest:focus,
 html.dark select.bg-surface-container-lowest:focus {
-  border-color: rgba(96, 165, 255, 0.65);
-  box-shadow: 0 0 0 3px rgba(45, 118, 246, 0.24);
+  background-color: rgba(12, 20, 40, 0.68);
+  border-color: rgba(96, 165, 255, 0.70);
+  box-shadow: 0 0 0 3px rgba(45, 118, 246, 0.26);
 }
 
 /* Glowing electric sapphire primary buttons & active nav pills in dark mode */
 html.dark .bg-primary-container {
-  background-image: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background-image: linear-gradient(135deg, rgba(59, 130, 246, 0.94) 0%, rgba(37, 99, 235, 0.96) 100%);
   box-shadow:
-    0 6px 22px rgba(45, 118, 246, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    0 6px 24px rgba(45, 118, 246, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
 }
 
 html.dark .bg-primary-container.text-on-primary,
@@ -209,36 +254,54 @@ html.dark .bg-primary-container .text-on-primary {
   color: #ffffff;
 }
 
-/* Frosted obsidian sticky header & mobile bottom navigation */
+/* Frosted crystal sticky header & mobile bottom navigation */
 html.dark header.bg-surface,
 html.dark header[class*='bg-surface/'] {
-  background-color: rgba(6, 10, 21, 0.76);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  background-color: rgba(8, 13, 27, 0.52);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 }
 
 html.dark nav.bg-surface-container-lowest {
-  background-color: rgba(7, 11, 23, 0.84);
-  backdrop-filter: blur(24px) saturate(145%);
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+  background-color: rgba(9, 14, 29, 0.62);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 -10px 32px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-/* Obsidian Glass Citizen Hero Card (matches reference greeting bento card) */
+/* Frosted Liquid-Glass Citizen Hero Card */
 html.dark .citizen-hero-card {
-  background-color: rgba(10, 15, 30, 0.74);
+  background-color: rgba(14, 23, 45, 0.38);
   background-image:
-    radial-gradient(28rem 18rem at 88% 12%, rgba(56, 132, 255, 0.26), transparent 65%),
-    radial-gradient(22rem 16rem at 14% 100%, rgba(114, 72, 232, 0.18), transparent 65%);
-  backdrop-filter: blur(24px) saturate(145%);
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(255, 255, 255, 0.03) 42%,
+      rgba(96, 165, 255, 0.08) 100%
+    ),
+    radial-gradient(28rem 18rem at 88% 12%, rgba(56, 132, 255, 0.24), transparent 65%),
+    radial-gradient(22rem 16rem at 14% 100%, rgba(124, 77, 255, 0.18), transparent 65%);
+  backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.28);
+  border-left-color: rgba(255, 255, 255, 0.20);
   box-shadow:
-    0 18px 42px rgba(0, 0, 0, 0.58),
-    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    0 18px 44px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 1px 0 0 rgba(255, 255, 255, 0.10);
 }
 
 html.dark .citizen-hero-gradient {
